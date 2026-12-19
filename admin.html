@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · WATTO MATES</title>
+  <link rel="icon" href="assets/img/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261219">
+  <link rel="stylesheet" href="admin.css?v=20261219">
+</head>
+<body class="admin">
+  <header class="a-header">
+    <div class="a-wrap a-header-in">
+      <a class="brand" href="index.html" target="_blank" rel="noopener" title="Ver la tienda">
+        <img src="assets/img/logo.webp" alt="" width="40" height="40">
+        <span class="brand-txt"><strong>WATTO</strong><small>PANEL</small></span>
+      </a>
+      <span class="conn" id="conn-state">Sin conectar</span>
+      <div class="a-actions">
+        <span class="pending" id="pending" hidden></span>
+        <button class="btn btn-ghost btn-sm" type="button" id="btn-download" title="Descargar el catálogo para subirlo a mano">Descargar catálogo</button>
+        <button class="btn btn-gold btn-sm" type="button" id="btn-publish">Publicar cambios</button>
+      </div>
+    </div>
+    <nav class="a-wrap tabs" role="tablist">
+      <button type="button" role="tab" data-tab="productos" aria-selected="true">Productos y stock</button>
+      <button type="button" role="tab" data-tab="ajustes" aria-selected="false">Datos de la tienda</button>
+      <button type="button" role="tab" data-tab="conexion" aria-selected="false">Conexión</button>
+    </nav>
+  </header>
+
+  <main class="a-wrap">
+    <div class="banner" id="draft-banner" hidden>
+      <span>Tenés cambios guardados en este navegador que todavía no se publicaron.</span>
+      <button class="btn btn-gold btn-sm" type="button" id="draft-restore">Recuperarlos</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="draft-discard">Descartar</button>
+    </div>
+
+    <!-- PRODUCTOS -->
+    <section data-panel="productos">
+      <div class="a-toolbar">
+        <input type="search" id="p-search" placeholder="Buscar producto…" autocomplete="off">
+        <select id="p-cat"><option value="">Todas las categorías</option></select>
+        <select id="p-filter">
+          <option value="">Todos</option>
+          <option value="sin">Sin stock</option>
+          <option value="poco">Poco stock (1–2)</option>
+          <option value="ocultos">Ocultos</option>
+        </select>
+        <button class="btn btn-gold btn-sm" type="button" id="p-new">+ Nuevo producto</button>
+      </div>
+      <p class="hint">Los cambios de precio y stock se guardan solos en este navegador. Cuando termines, tocá <strong>Publicar cambios</strong> para que se vean en la tienda.</p>
+      <div class="stats" id="stats"></div>
+      <div class="table-wrap">
+        <table class="ptable">
+          <thead><tr><th></th><th>Producto</th><th>Precio</th><th>Stock</th><th title="Se muestra en la tienda">Visible</th><th title="Aparece en Combos destacados">Destacado</th><th></th></tr></thead>
+          <tbody id="p-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section data-panel="ajustes" hidden>
+      <form id="cfg-form" class="card-form" autocomplete="off">
+        <h2>Datos de la tienda</h2>
+        <div class="two">
+          <label>Nombre de la tienda<input name="tienda"></label>
+          <label>Lema<input name="lema"></label>
+        </div>
+        <div class="two">
+          <label>WhatsApp de ventas (con código de país, sin + ni espacios)<input name="whatsapp" inputmode="numeric" placeholder="5493511234567"></label>
+          <label>Instagram (link)<input name="instagram" type="url"></label>
+        </div>
+        <label>Aviso de la barra superior<input name="aviso"></label>
+        <label>Texto de entregas<input name="entregas"></label>
+        <p class="hint">Los pedidos de la tienda llegan a ese WhatsApp con el detalle y el total. Desde ahí le mandás al cliente el link de pago.</p>
+      </form>
+
+      <div class="card-form">
+        <h2>Categorías</h2>
+        <div id="cat-list"></div>
+        <button class="btn btn-ghost btn-sm" type="button" id="cat-add">+ Agregar categoría</button>
+      </div>
+    </section>
+
+    <!-- CONEXIÓN -->
+    <section data-panel="conexion" hidden>
+      <form id="gh-form" class="card-form" autocomplete="off">
+        <h2>Conexión con GitHub</h2>
+        <p class="hint">El catálogo vive en el repositorio de la web. Al publicar, el panel guarda el catálogo y las fotos ahí, y el hosting (Netlify) actualiza la tienda solo en uno o dos minutos. Estos datos quedan guardados únicamente en este navegador.</p>
+        <div class="two">
+          <label>Usuario u organización<input name="owner" placeholder="tobias-watto"></label>
+          <label>Repositorio<input name="repo" placeholder="watto-mates-web"></label>
+        </div>
+        <div class="two">
+          <label>Rama<input name="branch" placeholder="main"></label>
+          <label>Carpeta de la web dentro del repo (vacío si está en la raíz)<input name="folder" placeholder=""></label>
+        </div>
+        <label>Clave de acceso (token)<input name="token" type="password" placeholder="github_pat_…"></label>
+        <div class="row">
+          <button class="btn btn-gold btn-sm" type="submit">Guardar y probar</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="gh-forget">Olvidar en este navegador</button>
+        </div>
+        <p class="form-msg" id="gh-msg" role="status"></p>
+        <details class="howto">
+          <summary>¿Cómo saco la clave de acceso?</summary>
+          <ol>
+            <li>Entrá a GitHub → tu foto → <em>Settings</em> → <em>Developer settings</em> → <em>Personal access tokens</em> → <em>Fine-grained tokens</em> → <em>Generate new token</em>.</li>
+            <li>Nombre: “Panel Watto”. Vencimiento: el que prefieras (por ejemplo 1 año).</li>
+            <li><em>Repository access</em>: <strong>Only select repositories</strong> y elegí solo el repo de la web.</li>
+            <li><em>Permissions → Repository permissions → Contents</em>: <strong>Read and write</strong>.</li>
+            <li>Generá la clave, copiala y pegala acá. No la compartas con nadie.</li>
+          </ol>
+        </details>
+      </form>
+    </section>
+  </main>
+
+  <!-- EDITOR DE PRODUCTO -->
+  <div class="modal" id="editor" role="dialog" aria-modal="true" aria-labelledby="ed-title" hidden>
+    <div class="modal-box modal-ed">
+      <button class="icon-btn modal-x" type="button" data-close aria-label="Cerrar">✕</button>
+      <h2 id="ed-title">Producto</h2>
+      <form id="ed-form" autocomplete="off" novalidate>
+        <label>Nombre<input name="nombre" required></label>
+        <div class="two">
+          <label>Categoría<select name="categoria"></select></label>
+          <label>Etiqueta corta (opcional)<input name="etiqueta" placeholder="Torpedo, Combo 01, 500 g…"></label>
+        </div>
+        <div class="two">
+          <label>Precio ($)<input name="precio" type="number" min="0" step="50" inputmode="numeric"></label>
+          <label>Stock (unidades)<input name="stock" type="number" min="0" step="1" inputmode="numeric"></label>
+        </div>
+        <label>Descripción (opcional)<textarea name="descripcion" rows="3"></textarea></label>
+        <label>Qué incluye (uno por línea, para combos)<textarea name="incluye" rows="3"></textarea></label>
+        <div class="checks">
+          <label><input type="checkbox" name="visible"> Visible en la tienda</label>
+          <label><input type="checkbox" name="destacado"> Mostrar en destacados</label>
+        </div>
+        <div class="photos">
+          <p class="lbl">Fotos <span class="muted small">(la primera es la portada)</span></p>
+          <div class="ph-list" id="ph-list"></div>
+          <label class="ph-add">
+            <input type="file" id="ph-input" accept="image/*" multiple>
+            <span>+ Subir fotos</span>
+          </label>
+          <p class="hint small" id="ph-hint">Las fotos se achican y optimizan solas antes de subirse.</p>
+        </div>
+        <p class="form-err" id="ed-err" role="alert"></p>
+        <div class="row">
+          <button class="btn btn-gold" type="submit">Guardar producto</button>
+          <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
+          <button class="btn btn-danger" type="button" id="ed-delete">Eliminar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="data/productos.js?v=20261219"></script>
+  <script defer src="admin.js?v=20261219"></script>
+</body>
+</html>

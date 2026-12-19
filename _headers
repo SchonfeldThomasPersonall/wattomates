@@ -1,0 +1,11 @@
+# Netlify: el catálogo y el código siempre frescos (las fotos se cachean)
+/*.html
+  Cache-Control: no-cache, must-revalidate
+/*.js
+  Cache-Control: no-cache, must-revalidate
+/*.css
+  Cache-Control: no-cache, must-revalidate
+/data/*
+  Cache-Control: no-cache, must-revalidate
+/admin.html
+  X-Robots-Tag: noindex, nofollow

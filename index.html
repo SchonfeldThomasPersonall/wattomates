@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WATTO MATES · Mates, materas y accesorios</title>
+  <meta name="description" content="WATTO MATES — Objetos que acompañan tu camino. Mates, materas, bombillas, yerbas y combos. Armá tu pedido y confirmalo por WhatsApp.">
+  <meta name="theme-color" content="#0d0c0a">
+  <meta property="og:title" content="WATTO MATES">
+  <meta property="og:description" content="Objetos que acompañan tu camino. Mates, materas, bombillas y combos.">
+  <meta property="og:image" content="assets/img/logo.webp">
+  <link rel="icon" href="assets/img/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261219">
+</head>
+<body>
+  <a class="skip" href="#catalogo">Saltar al catálogo</a>
+
+  <div class="topbar"><span id="aviso">Envíos a todo el país · Pedidos por WhatsApp</span></div>
+
+  <header class="header" id="top">
+    <div class="wrap header-in">
+      <a href="#top" class="brand" aria-label="WATTO MATES, inicio">
+        <img src="assets/img/logo.webp" alt="" width="44" height="44">
+        <span class="brand-txt"><strong>WATTO</strong><small>MATES</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#destacados">Combos</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#marca">La marca</a>
+      </nav>
+      <button class="cart-btn" type="button" data-open-cart aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span>Carrito</span>
+        <b class="cart-count" data-cart-count>0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Mates · Materas · Bombillas · Yerbas</p>
+          <h1>Objetos que <em>acompañan</em> tu camino.</h1>
+          <p class="lead">Mates artesanales, cuero, alpaca y bronce, elegidos uno por uno. Armá tu pedido acá, confirmalo por WhatsApp y te mandamos el link de pago.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#catalogo">Ver catálogo</a>
+            <a class="btn btn-ghost" href="#destacados">Combos destacados</a>
+          </div>
+          <ul class="hero-points">
+            <li>Stock actualizado</li>
+            <li>Envíos a todo el país</li>
+            <li>Atención directa</li>
+          </ul>
+        </div>
+        <div class="hero-art reveal">
+          <div class="sun" aria-hidden="true"></div>
+          <img src="assets/img/productos/combo-04.webp" alt="Combo de mate torpedo de cuero crudo, bombillón, canasta de cuero y yerba" width="600" height="1075">
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTACADOS -->
+    <section class="section" id="destacados">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Selección especial</p>
+          <h2>Combos destacados</h2>
+          <p>Todo lo que necesitás para tu ritual matero, listo para regalar o regalarte.</p>
+        </div>
+        <div class="rail" id="rail-destacados" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="section section-alt" id="catalogo">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Encontrá lo que buscás</p>
+          <h2>Catálogo</h2>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="chips" role="tablist" aria-label="Categorías"></div>
+          <label class="search">
+            <span class="sr">Buscar productos</span>
+            <input id="search" type="search" placeholder="Buscar: torpedo, alpaca, Canarias…" autocomplete="off">
+          </label>
+        </div>
+        <label class="only-stock"><input type="checkbox" id="only-stock"> Mostrar solo productos con stock</label>
+        <div class="grid" id="grid" aria-live="polite">
+          <noscript><p class="empty">Para ver el catálogo activá JavaScript o escribinos por <a href="https://wa.me/5493517666970">WhatsApp</a>.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO COMPRAR -->
+    <section class="section" id="como-comprar">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Simple y directo</p>
+          <h2>Cómo comprar</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span>01</span><h3>Armá tu carrito</h3><p>Elegí tus productos. El stock que ves es el real: lo actualizamos nosotros a diario.</p></li>
+          <li class="reveal"><span>02</span><h3>Enviá el pedido</h3><p>Completás tus datos y el pedido llega a nuestro WhatsApp con todo el detalle.</p></li>
+          <li class="reveal"><span>03</span><h3>Pagá con tu link</h3><p>Te confirmamos y te mandamos el link de pago. Elegís cómo pagar desde ahí.</p></li>
+          <li class="reveal"><span>04</span><h3>Recibilo</h3><p>Coordinamos envío o retiro y tu equipo matero sale en camino.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MARCA -->
+    <section class="section brand-sec" id="marca">
+      <div class="wrap brand-in">
+        <img class="reveal" src="assets/img/logo.webp" alt="Logo de WATTO MATES" width="280" height="280" loading="lazy">
+        <div class="reveal">
+          <p class="eyebrow">Nuestra esencia</p>
+          <h2>Más que un mate, un momento.</h2>
+          <p>Creemos en esos pequeños rituales que nos conectan: una charla, una pausa, un viaje o una ronda compartida. Elegimos productos que combinan identidad, calidad y estilo.</p>
+          <div class="hero-cta">
+            <a class="btn btn-ghost" id="ig-link" href="https://www.instagram.com/WATTO_MATES/" target="_blank" rel="noopener">Seguinos en Instagram</a>
+            <a class="btn btn-ghost" data-wa href="https://wa.me/5493517666970" target="_blank" rel="noopener">Escribinos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <p><strong>WATTO MATES</strong> · Objetos que acompañan tu camino</p>
+      <p class="muted">Los pagos se realizan mediante el link que te enviamos por WhatsApp.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-wa href="https://wa.me/5493517666970" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3Z"/></svg>
+  </a>
+
+  <!-- CARRITO -->
+  <div class="overlay" data-overlay hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Tu carrito</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="total"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <p class="muted small">El pago se hace con el link que te mandamos por WhatsApp al confirmar.</p>
+      <button class="btn btn-gold btn-block" type="button" id="go-checkout" disabled>Finalizar pedido</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT -->
+  <div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
+    <div class="modal-box">
+      <button class="icon-btn modal-x" type="button" data-close aria-label="Cerrar">✕</button>
+      <div id="co-form-wrap">
+        <p class="eyebrow">Último paso</p>
+        <h2 id="co-title">Confirmá tu pedido</h2>
+        <form id="co-form" novalidate>
+          <label>Nombre y apellido<input name="nombre" required autocomplete="name"></label>
+          <fieldset class="radios">
+            <legend>Entrega</legend>
+            <label><input type="radio" name="entrega" value="Envío" checked> Envío a domicilio</label>
+            <label><input type="radio" name="entrega" value="Retiro"> Retiro / a coordinar</label>
+          </fieldset>
+          <div id="envio-fields">
+            <label>Dirección<input name="direccion" autocomplete="street-address"></label>
+            <label>Localidad y provincia<input name="localidad" autocomplete="address-level2"></label>
+          </div>
+          <label>Comentarios (opcional)<textarea name="nota" rows="2" placeholder="Ej: es para regalo, ¿lo pueden envolver?"></textarea></label>
+          <div class="co-summary" id="co-summary"></div>
+          <p class="form-err" id="co-err" role="alert"></p>
+          <button class="btn btn-wa btn-block" type="submit">Enviar pedido por WhatsApp</button>
+          <p class="muted small center">Se abre WhatsApp con tu pedido listo para enviar. Te respondemos con la confirmación y el link de pago.</p>
+        </form>
+      </div>
+      <div id="co-done" hidden>
+        <p class="eyebrow">¡Listo!</p>
+        <h2>Tu pedido <span id="co-code"></span> está en camino</h2>
+        <p>Si WhatsApp no se abrió, tocá el botón de abajo. Apenas lo recibamos te confirmamos el stock y te mandamos el <strong>link de pago</strong>.</p>
+        <a class="btn btn-wa btn-block" id="co-wa-again" href="#" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>
+        <button class="btn btn-ghost btn-block" type="button" id="co-clear">Vaciar carrito y seguir mirando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETALLE PRODUCTO -->
+  <div class="modal" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+    <div class="modal-box modal-wide">
+      <button class="icon-btn modal-x" type="button" data-close aria-label="Cerrar">✕</button>
+      <div class="detail" id="detail-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="data/productos.js?v=20261219"></script>
+  <script defer src="main.js?v=20261219"></script>
+</body>
+</html>
